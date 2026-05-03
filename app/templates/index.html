@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sentiment Analysis</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <!-- Custom Styles -->
+    <style>
+        /* Same gradient background as result page */
+        body {
+            background: linear-gradient(135deg, #c6f0ff, #e0c3fc);
+            min-height: 100vh;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* Glass card styling */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            max-width: 450px;
+            width: 100%;
+            padding: 2.5rem 2rem;
+        }
+
+        /* Heading */
+        h1 {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Input */
+        label {
+            font-weight: 600;
+            color: #34495e;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 1.1rem;
+        }
+
+        input.form-control {
+            border-radius: 0.5rem;
+            border: 1.5px solid #95a5a6;
+            padding: 0.6rem 1rem;
+            font-size: 1.05rem;
+            transition: border-color 0.3s ease;
+        }
+        input.form-control:focus {
+            border-color: #6c63ff;
+            box-shadow: 0 0 8px rgba(108, 99, 255, 0.4);
+            outline: none;
+            background-color: #fff;
+        }
+
+        /* Button */
+        button.btn-analyze {
+            background: linear-gradient(45deg, #6c63ff, #4b39db);
+            border: none;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            padding: 0.6rem 1.8rem;
+            width: 100%;
+            transition: background 0.3s ease;
+            margin-top: 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        button.btn-analyze:hover {
+            background: linear-gradient(45deg, #4b39db, #6c63ff);
+        }
+
+        /* Error Message */
+        .alert-danger {
+            margin-top: 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            color: #c0392b;
+            background-color: #f8d7da;
+            border: 1px solid #e74c3c;
+            padding: 0.75rem 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="glass-card shadow-lg">
+        <h1>
+            Sentiment Analysis <span style="font-size: 1.8rem;"></span>
+        </h1>
+        <form method="POST" novalidate>
+            <div class="mb-3">
+                <label for="product_id" class="form-label">
+                    Product ID <span style="font-size: 1.2rem;">🆔</span>
+                </label>
+                <input type="text" id="product_id" name="product_id" class="form-control" placeholder="Enter Product ID" required>
+            </div>
+            <button type="submit" class="btn-analyze">
+                Analyze <span style="font-size: 1.2rem;">🔍</span>
+            </button>
+        </form>
+
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
